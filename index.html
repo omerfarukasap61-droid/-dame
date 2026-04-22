@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik Sıvı & Elektrolit Yönetimi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🩺 Klinik Sıvı ve Elektrolit Hesaplayıcı</h1>
+            <p>Pediatrik ve Erişkin Hastalar İçin (UpToDate Referanslı)</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="openTab('idame')">İdame Sıvı</button>
+            <button class="tab-btn" onclick="openTab('hiponatremi')">Hiponatremi</button>
+            <button class="tab-btn" onclick="openTab('hipoglisemi')">Hipoglisemi</button>
+            <button class="tab-btn" onclick="openTab('diger')">Diğer...</button>
+        </nav>
+
+        <main>
+            <section id="idame" class="tab-content active">
+                <h2>Günlük İdame Sıvı (Holliday-Segar)</h2>
+                <div class="form-group">
+                    <label>Vücut Ağırlığı (kg):</label>
+                    <input type="number" id="weight-idame" placeholder="Örn: 24">
+                </div>
+                <button class="calc-btn" onclick="calcIdame()">Hesapla</button>
+                <div id="result-idame" class="result-box"></div>
+            </section>
+
+            <section id="hiponatremi" class="tab-content">
+                <h2>Hiponatremi Tedavisi (Sodyum Açığı)</h2>
+                <div class="form-group">
+                    <label>Yaş Grubu:</label>
+                    <select id="age-group-na">
+                        <option value="0.7">Yenidoğan / Süt Çocuğu (TBW: 0.7)</option>
+                        <option value="0.6" selected>Çocuk / Genç (TBW: 0.6)</option>
+                        <option value="0.5">Erişkin Kadın / Yaşlı Erkek (TBW: 0.5)</option>
+                        <option value="0.45">Yaşlı Kadın (TBW: 0.45)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Vücut Ağırlığı (kg):</label>
+                    <input type="number" id="weight-na" placeholder="Örn: 15">
+                </div>
+                <div class="form-group">
+                    <label>Mevcut Sodyum (mEq/L):</label>
+                    <input type="number" id="current-na" placeholder="Örn: 125">
+                </div>
+                <div class="form-group">
+                    <label>Hedef Sodyum (mEq/L):</label>
+                    <input type="number" id="target-na" value="135">
+                    <small>Uyarı: Semptomatik değilse 24 saatte 8-10 mEq'dan fazla yükseltmekten kaçının (Santral Pontin Miyelinolizis riski).</small>
+                </div>
+                <div class="form-group">
+                    <label>Verilecek Sıvı Tipi:</label>
+                    <select id="fluid-type-na">
+                        <option value="513">%3 NaCl (Hipertonik - 513 mEq/L)</option>
+                        <option value="154">%0.9 NaCl (İzotonik - 154 mEq/L)</option>
+                    </select>
+                </div>
+                <button class="calc-btn" onclick="calcHyponatremia()">Hesapla</button>
+                <div id="result-na" class="result-box"></div>
+            </section>
+
+            <section id="hipoglisemi" class="tab-content">
+                <h2>Semptomatik Hipoglisemi Tedavisi</h2>
+                <div class="form-group">
+                    <label>Vücut Ağırlığı (kg):</label>
+                    <input type="number" id="weight-glu" placeholder="Örn: 10">
+                </div>
+                <div class="form-group">
+                    <label>Dekstroz Konsantrasyonu:</label>
+                    <select id="dextrose-type">
+                        <option value="10">Dextroz %10 (D10W)</option>
+                        <option value="25">Dextroz %25 (D25W)</option>
+                        <option value="50">Dextroz %50 (D50W - Sadece erişkin/büyük çocuk)</option>
+                    </select>
+                </div>
+                <button class="calc-btn" onclick="calcHypoglycemia()">Hesapla</button>
+                <div id="result-glu" class="result-box"></div>
+            </section>
+
+            <section id="diger" class="tab-content">
+                <h2>Diğer Metabolik Sorunlar</h2>
+                <p>Hipernatremi, Potasyum ve Kalsiyum algoritmaları bu sekmelere eklenebilir. Yapı hazır durumdadır.</p>
+            </section>
+
+        </main>
+        
+        <footer>
+            <p><strong>Yasal Uyarı:</strong> Bu uygulama yalnızca eğitim ve referans amaçlıdır. Klinik kararlar hekimin kendi değerlendirmesine ve güncel literatüre dayanmalıdır.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
